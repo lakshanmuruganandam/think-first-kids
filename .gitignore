@@ -6,3 +6,4 @@ dist
 AGENT_BRIEF.md
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+.env*
