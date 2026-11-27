@@ -1,0 +1,78 @@
+/* GAME 7: Ollie's Lantern. Classes prefixed lant-. */
+.lant-pts { background: var(--sun); }
+.lant-ollie { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; min-height: 76px; }
+.lant-ollie > :first-child { flex: 0 0 auto; }
+.lant-say-wrap { flex: 1; min-width: 0; }
+.lant-say { font-size: 1.02rem; line-height: 1.3; }
+.lant-say::after { left: -12px; bottom: 20px; transform: rotate(135deg); }
+
+.lant-scene {
+  position: relative; overflow: hidden; isolation: isolate;
+  border: var(--line) solid var(--ink); border-radius: var(--r); box-shadow: var(--pop);
+  background: linear-gradient(#22205a, #120f2e 70%); padding: 14px 14px 22px; min-height: 420px;
+}
+.lant-stars, .lant-moon { position: absolute; pointer-events: none; z-index: 3; }
+.lant-stars {
+  inset: 0; opacity: .7;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 78% 12%, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 45% 8%, #ffe9a8 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 90% 60%, #fff 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 6% 72%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 60% 92%, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 30% 55%, #ffe9a8 50%, transparent 52%);
+  animation: lant-twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes lant-twinkle { to { opacity: .35; } }
+.lant-moon { top: 14px; right: 96px; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset -10px 4px 0 0 #ffe9a8; transform: rotate(-20deg); opacity: .9; }
+
+.lant-ask { position: relative; z-index: 4; pointer-events: none; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-right: 80px; }
+.lant-ask > :first-child { flex: 0 0 auto; }
+.lant-ask-b { font-family: var(--f-head); font-weight: 600; font-size: 1.1rem; line-height: 1.2; padding: 8px 14px; }
+.lant-ask-b::after { left: -12px; bottom: 12px; width: 18px; height: 18px; transform: rotate(135deg); }
+.lant-ask-b small { display: block; font-family: var(--f-body); font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+
+.lant-claims { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lant-claim {
+  position: relative; z-index: 1; min-height: 168px; display: flex; flex-direction: column; gap: 8px;
+  background: rgba(255, 248, 236, .9); border: var(--line) solid var(--ink); border-radius: 18px; padding: 14px;
+}
+.lant-claim.lit { z-index: 4; background: var(--white); box-shadow: 0 0 0 4px rgba(255, 201, 60, .55), 0 0 36px rgba(255, 201, 60, .55); }
+.lant-claim.ok { background: color-mix(in srgb, var(--mint) 30%, var(--white)); }
+.lant-claim.no { background: color-mix(in srgb, var(--sun) 35%, var(--white)); }
+.lant-dark-btn {
+  flex: 1; display: grid; place-items: center; min-height: 130px; width: 100%; cursor: pointer;
+  background: transparent; border: 3px dashed rgba(29, 27, 58, .4); border-radius: 12px; font-size: 2.2rem;
+}
+.lant-dark-btn:focus-visible { outline: 4px dashed var(--sun); outline-offset: 4px; }
+.lant-claim-t { margin: 0; padding-right: 6px; font-family: var(--f-head); font-weight: 600; font-size: clamp(1.1rem, 2.6vw, 1.3rem); line-height: 1.2; }
+.lant-src { display: flex; align-items: center; gap: 8px; background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; font-weight: 800; font-size: .95rem; line-height: 1.2; }
+.lant-src > span:first-child { font-size: 1.5rem; }
+.lant-src small { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+.lant-judge { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.lant-judge .btn { justify-content: center; padding: 8px 10px; min-height: 48px; font-size: 1rem; }
+.lant-claim .play-stamp { top: auto; bottom: 10px; right: 10px; font-size: .9rem; }
+.lant-why { margin: 0; font-weight: 700; font-size: .92rem; line-height: 1.3; padding-bottom: 34px; }
+
+.lant-dark { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.lant-lamp { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; cursor: grab; touch-action: none; }
+.lant-lamp-glow { position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, .55), transparent 70%); animation: lant-glow 1.2s ease-in-out infinite alternate; }
+.lant-lamp-body { position: relative; display: grid; place-items: center; width: 56px; height: 56px; font-size: 2rem; background: var(--sun); border: var(--line) solid var(--ink); border-radius: 50%; box-shadow: var(--pop-sm); }
+@keyframes lant-glow { to { transform: scale(1.15); opacity: .7; } }
+/* lit claims (z 4) sit above the lamp (z 3), so the lamp never covers their buttons.
+   with a mouse the lantern follows the pointer, so it must never block clicks */
+@media (hover: hover) and (pointer: fine) { .lant-lamp { pointer-events: none; } }
+
+.lant-next { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+
+@media (max-width: 640px) {
+  .lant-claims { grid-template-columns: 1fr; gap: 10px; }
+  .lant-claim { min-height: 0; }
+  .lant-dark-btn { min-height: 72px; }
+  .lant-scene { padding: 10px 10px 16px; }
+  .lant-ask-b { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lant-stars, .lant-lamp-glow { animation: none !important; }
+}
